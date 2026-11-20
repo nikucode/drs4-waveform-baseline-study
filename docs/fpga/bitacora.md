@@ -41,3 +41,32 @@ RTL ni expectativas para obtener un resultado positivo. Los temporales se
 generaron fuera del repositorio. No se usaron ni prepararon datos experimentales.
 El núcleo ha sido implementado, simulado y sintetizado genéricamente, pero no se
 ha implementado para una FPGA específica ni validado en una placa física.
+
+## Hitos 5–7: amplitud corregida
+
+**Fecha:** 20 de noviembre de 2026
+
+Se añadieron una referencia Python, un procesador RTL que instancia realmente
+`baseline_mean`, un testbench integrado y documentación pedagógica. La resta se
+realiza en 13 bits con signo; el máximo conserva el primer índice en empates. Las
+salidas de trabajo se separaron de las publicadas para mantener estable el
+resultado anterior hasta completar la transacción siguiente.
+
+Comandos ejecutados:
+
+```bash
+python -m unittest tests.test_fixed_point tests.test_waveform_amplitude -v
+python -m fpga.verify
+yosys -p "read_verilog -sv fpga/rtl/baseline_mean.sv fpga/rtl/waveform_amplitude.sv; hierarchy -check -top waveform_amplitude; proc; opt; check; stat"
+```
+
+Pasaron 15 pruebas Python afectadas. La verificación conservó 79/79 bloques del
+baseline y comprobó 80/80 transacciones de amplitud, con cero discrepancias. Los
+dos controles negativos detectaron sus alteraciones. El testbench ejercitó
+pausas, fronteras de ventanas, `start` ocupado, reset y estabilidad de salidas.
+
+Yosys 0.66 informó cero problemas y ningún latch. La jerarquía sintetizada tuvo
+89 celdas genéricas: 59 locales del procesador y 30 del submódulo, incluidas una
+resta, dos comparadores y la división constante ya existente. No se observaron
+errores que exigieran corregir RTL durante esta fase. No hubo implementación,
+análisis temporal ni validación física en una FPGA específica.

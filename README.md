@@ -140,12 +140,14 @@ encuentran en la [arquitectura](docs/fpga/architecture.md), la
 python -m fpga.verify
 ```
 
-La ejecución documentada comprobó 79/79 bloques Python–RTL sin discrepancias y
-una síntesis genérica con Yosys sin problemas estructurales. Esto no constituye
-implementación ni validación en una FPGA física. La integración usa solamente
-vectores manuales, pseudoaleatorios y señales sintéticas cuantizadas
-explícitamente; la procedencia de los registros experimentales permanece
-separada y no se incorporan al flujo FPGA.
+La ejecución documentada comprobó 79/79 bloques del estimador de baseline y
+80/80 transacciones del procesador de amplitud corregida, sin discrepancias entre
+Python y RTL. La síntesis genérica de la jerarquía con Yosys terminó sin
+problemas estructurales ni latches. Esto no constituye implementación ni
+validación en una FPGA física. La integración usa solamente vectores manuales,
+pseudoaleatorios y señales sintéticas cuantizadas explícitamente; la procedencia
+de los registros experimentales permanece separada y no se incorporan al flujo
+FPGA.
 
 ## Adaptador local DRS4
 

@@ -226,3 +226,127 @@ La división por 50 sigue representada como operación genérica en la síntesis
 El siguiente paso técnico, fuera de este hito, sería seleccionar una FPGA y su
 flujo de herramientas para comprobar utilización, temporización y funcionamiento
 en placa sin confundir esos resultados con la adquisición DRS4 compartida.
+
+## 6. De la línea base a la amplitud corregida
+
+### Intuición: medir cuánto sobresale el pulso
+
+Una muestra grande no representa necesariamente un pulso grande. Si la señal
+reposa alrededor de 1000 códigos y alcanza 1250, lo que sobresale son 250
+códigos. Por eso restamos primero el baseline:
+
+```text
+corrección = muestra - baseline
+```
+
+El nuevo procesador recibe 50 muestras para estimar ese nivel y luego 128
+muestras distintas para buscar la mayor corrección positiva. Separar las
+ventanas evita usar el propio pulso para calcular su referencia. Además conserva
+una secuencia clara: referencia primero, medición después.
+
+### Números firmados y 13 bits
+
+Aunque las entradas U12 nunca son negativas, la resta sí puede serlo. El caso
+mínimo es `0 - 4095 = -4095` y el máximo es `4095 - 0 = +4095`. Doce bits con
+signo solo cubren −2048 a +2047. Trece bits cubren −4096 a +4095 y contienen
+todo el rango sin desbordamiento.
+
+En el RTL extendemos cada operando con un cero antes de interpretarlo como
+firmado. Esto conserva el valor U12 original y evita que una muestra mayor que
+2047 sea confundida con un número negativo.
+
+### Comparador de máximos
+
+Partimos con amplitud de trabajo cero y `peak_found=0`. Por cada transferencia
+válida calculamos la corrección. Si es estrictamente positiva y supera el máximo
+guardado, almacenamos amplitud e índice. Usar `>` en vez de `>=` es importante:
+si dos muestras tienen el mismo máximo, la segunda no reemplaza a la primera.
+
+Si las 128 correcciones son cero o negativas, publicamos amplitud cero,
+`peak_found=0` e índice cero. En ese caso el índice no identifica un pico; solo
+es el valor convencional de una salida inválida.
+
+### Flujo temporal y `valid/ready`
+
+```mermaid
+flowchart LR
+    A[IDLE<br/>espera start] --> B[BASE_START<br/>inicia baseline_mean]
+    B --> C[BASE_ACQUIRE<br/>50 transferencias]
+    C --> D[espera baseline válido]
+    D --> E[SIGNAL_ACQUIRE<br/>128 transferencias]
+    E --> F[DONE<br/>resultado válido 1 ciclo]
+    F --> A
+```
+
+El reloj divide el trabajo en ciclos y los contadores avanzan únicamente cuando
+`sample_valid && sample_ready`. Una pausa en `sample_valid` no consume datos.
+Durante el cambio entre ventanas, `sample_ready=0`: el emisor debe conservar la
+primera muestra de señal hasta que el procesador vuelva a estar preparado. Esto
+impide perderla en la frontera. Un `start` adicional se ignora mientras existe
+una transacción activa.
+
+### Ejemplo resuelto
+
+Supongamos que las 50 muestras iniciales producen un baseline cuantizado de
+1000. Las primeras muestras de señal son 990, 1000, 1150 y 1150, y las restantes
+no superan esos valores:
+
+```text
+índice 0:  990 - 1000 = -10  -> no hay máximo positivo
+índice 1: 1000 - 1000 =   0  -> todavía no hay pico
+índice 2: 1150 - 1000 = 150  -> máximo=150, índice=2
+índice 3: 1150 - 1000 = 150  -> empate; conservamos índice=2
+```
+
+El resultado es `baseline=1000`, `amplitude=150`, `peak_index=2` y
+`peak_found=1`. La amplitud publicada vuelve a ser U12 porque nunca guardamos
+correcciones negativas como candidatas.
+
+### Cómo verificamos el módulo
+
+Desde la raíz seguimos usando un único comando:
+
+```bash
+python -m fpga.verify
+```
+
+El verificador conserva los 79 bloques del estimador de baseline y añade
+transacciones completas con casos manuales, pseudoaleatorios y sintéticos. El
+testbench introduce pausas, pulsos `start` mientras el módulo está ocupado y
+reset en distintas fases. Luego escribe las cuatro salidas RTL —baseline,
+amplitud, índice y bandera— y Python las compara con
+`waveform_amplitude_u12`. El control negativo altera una amplitud esperada para
+confirmar que el comparador detecta la discrepancia.
+
+Un `PASS` de simulación demuestra coherencia para los vectores ejecutados, no
+para todas las entradas matemáticamente posibles. La síntesis genérica confirma
+que Yosys puede elaborar la jerarquía, incluida la instancia real de
+`baseline_mean`, sin latches involuntarios. No sustituye implementación ni prueba
+en una placa.
+
+### Ejercicio 1: signo y pico
+
+El baseline cuantizado vale 2500. Tres muestras consecutivas son 2400, 2500 y
+4095. ¿Qué correcciones producen y cuál es la amplitud?
+
+**Solución.** Las correcciones son −100, 0 y 1595. Solo la tercera es positiva,
+por lo que la amplitud es 1595 y su índice relativo sería el de esa tercera
+muestra. El valor −100 justifica usar una representación firmada interna.
+
+### Ejercicio 2: pausa en la frontera
+
+La muestra 50 del baseline acaba de aceptarse y el emisor ya presenta la primera
+muestra de señal, pero `sample_ready=0`. ¿Debe avanzar a la segunda?
+
+**Solución.** No. Debe mantener la primera muestra y `sample_valid` hasta que
+`sample_ready=1` y ocurra un flanco ascendente. Solo esa coincidencia cuenta como
+transferencia. Avanzar antes perdería la muestra de índice cero.
+
+### Límites y próximos desafíos
+
+El prototipo procesa una transacción a la vez, requiere ventanas fijas de 50 y
+128 muestras y no incluye FIFO, timeout ni backpressure para el resultado. La
+amplitud es solo el máximo positivo; no calcula área, CFD ni otros estimadores.
+Su síntesis sigue siendo genérica. Un paso posterior sería implementar este mismo
+contrato en una FPGA elegida y comprobar temporización e interfaz física, sin
+atribuirle todavía validación sobre adquisiciones DRS4.
