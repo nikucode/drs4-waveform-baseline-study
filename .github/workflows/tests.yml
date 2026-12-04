@@ -32,3 +32,29 @@ jobs:
         env:
           PYTHONHASHSEED: "0"
         run: python -m unittest discover -v
+
+  fpga-verification:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Install RTL tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes iverilog yosys
+
+      - name: Verify Python references, RTL, and generic synthesis
+        env:
+          PYTHONHASHSEED: "0"
+        run: python -m fpga.verify

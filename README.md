@@ -140,6 +140,10 @@ encuentran en la [arquitectura](docs/fpga/architecture.md), la
 python -m fpga.verify
 ```
 
+El workflow de GitHub Actions ejecuta además esta verificación FPGA en un trabajo
+separado de la matriz de pruebas Python. Así, una discrepancia Python–RTL o un
+fallo de síntesis produce un estado fallido visible en el repositorio.
+
 La ejecución documentada comprobó 79/79 bloques del estimador de baseline y
 80/80 transacciones del procesador de amplitud corregida, sin discrepancias entre
 Python y RTL. La síntesis genérica de la jerarquía con Yosys terminó sin
