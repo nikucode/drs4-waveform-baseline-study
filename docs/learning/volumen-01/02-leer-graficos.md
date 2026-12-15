@@ -1,8 +1,8 @@
 # 02. Aprender a leer gráficos
 
-## Explora: una historia en números
+## Comprende: ¿qué nos cuentan los números?
 
-Imagina que registramos la altura del agua de un vaso mientras lo llenamos. No necesitas realizar el experimento: usaremos datos inventados.
+Imagina que registramos la altura del agua al llenar un vaso. Los siguientes datos son inventados.
 
 | Tiempo (s) | Altura (cm) |
 |---:|---:|
@@ -13,52 +13,30 @@ Imagina que registramos la altura del agua de un vaso mientras lo llenamos. No n
 | 4 | 4 |
 | 5 | 6 |
 
-¿Qué cambió entre los segundos 0 y 2? ¿En qué intervalo no cambió la altura registrada? ¿Podemos asegurar que el agua permaneció inmóvil entre dos registros?
+Un gráfico representa relaciones entre magnitudes. En este caso, el eje horizontal representa el tiempo y el vertical la altura. La **escala** relaciona las distancias dibujadas con los valores numéricos.
 
-**Solución razonada.** La altura aumentó 2 cm entre 0 y 2 s. Los registros de 2, 3 y 4 s tienen la misma altura. No sabemos exactamente qué ocurrió entre observaciones: podrían existir cambios que no registramos.
+Cada observación se puede expresar como un par ordenado: (2, 4) significa una altura de 4 cm en el instante 2 s.
 
-## Comprende: los ejes y las coordenadas
+Primero identifica ejes, unidades y escalas. Luego localiza los puntos y describe qué cambia. Los registros entre 2 y 4 s tienen igual altura; no sabemos si hubo cambios no observados entre ellos.
 
-Un gráfico representa relaciones entre magnitudes. El eje horizontal suele llamarse x; el vertical, y. Cada eje tiene una escala, es decir, una correspondencia entre distancia dibujada y valores numéricos. Las unidades deben estar indicadas.
+## Explora: ¿con qué rapidez cambió?
 
-En nuestro ejemplo, el eje horizontal representa tiempo en segundos y el vertical altura en centímetros. Cada observación forma un par ordenado (t, h), donde t es el instante y h la altura registrada. El punto (2, 4) significa 4 cm en el instante 2 s. El origen de un eje no tiene que coincidir con el comienzo físico de un fenómeno.
+La **tasa media de cambio** es la diferencia entre valores dividida por el tiempo transcurrido.
 
-### Recordemos: leer antes de interpretar
+**Ejemplo resuelto.** Entre 0 y 2 s, la altura aumenta de 2 a 4 cm:
 
-Primero identifica qué representa cada eje y su unidad. Luego examina la escala y localiza los puntos. Finalmente describe qué cambia. Una línea que une puntos puede ayudar a leer el gráfico, pero no demuestra qué ocurrió entre las observaciones.
+(4 − 2) cm ÷ (2 − 0) s = 1 cm/s.
 
-## Comprende: cuánto cambia y con qué rapidez
+Esto no significa que la altura haya aumentado siempre al mismo ritmo.
 
-La diferencia de altura se calcula restando el valor inicial del final. Entre 0 y 2 s: 4 − 2 = 2 cm. La duración del intervalo es 2 − 0 = 2 s.
+**Desafío opcional.** Si la altura baja de 6 a 3 cm entre 5 y 8 s, ¿cuál es su tasa media?
 
-La tasa media de cambio es la diferencia de altura dividida por la duración del intervalo. En este caso, 2 cm ÷ 2 s = 1 cm/s. Esta unidad significa centímetros por segundo. Entre 2 y 4 s la tasa media es 0 cm/s; entre 4 y 5 s es 2 cm/s. La tasa media no afirma que el cambio haya ocurrido a ritmo constante.
+**Solución.** (3 − 6) cm ÷ (8 − 5) s = −1 cm/s. El signo negativo indica disminución.
 
-### Explora: predice y compara
+## Investiga (opcional): una escala diferente
 
-Si la altura pasa de 6 cm a 3 cm entre 5 y 8 s, ¿cuál es la diferencia y la tasa media? ¿Qué indica el signo negativo?
+Mostrar la altura entre 2 y 6 cm en lugar de entre 0 y 10 cm hace que el cambio parezca más pronunciado, sin modificar los valores. Comparar pendientes visualmente sin conocer las escalas puede inducir a error.
 
-**Solución.** 3 − 6 = −3 cm; 8 − 5 = 3 s. La tasa media es −1 cm/s. El signo negativo indica disminución de altura, no una duración negativa.
+Una línea entre puntos es una guía visual, no una medición de lo que ocurrió entre ellos.
 
-## Investiga: la misma información, diferentes gráficos
-
-Si representamos la altura entre 0 y 10 cm, el cambio de 2 a 6 cm parece menos pronunciado que si mostramos solo el intervalo de 2 a 6 cm. Los valores no cambian. Una escala recortada puede ser útil para observar detalles, pero debe estar indicada claramente.
-
-Los puntos representan observaciones. Una curva continua puede representar un modelo, es decir, una descripción matemática idealizada de un fenómeno. No confundiremos un modelo con una medición. Más adelante veremos cómo una cantidad limitada de observaciones puede producir interpretaciones diferentes de una misma señal.
-
-### Conecta con otro cuaderno (opcional)
-
-El [experimento de ondas de Circuit Bending, volumen I](https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-4) permite comparar formas periódicas. Puedes visitarlo para practicar la lectura de ejes y observar cambios de amplitud y frecuencia. No es necesario comprender esos términos todavía; los introduciremos en las próximas unidades.
-
-### Desafío de cierre (opcional)
-
-1. ¿Qué significa el punto (5, 6) en nuestro ejemplo?
-2. ¿Cuál es la tasa media de cambio entre 1 y 4 s?
-3. Si dos gráficos tienen escalas verticales distintas, ¿basta comparar visualmente sus pendientes para decidir cuál cambia más rápido?
-
-**Soluciones.** 1. Altura registrada de 6 cm en el instante 5 s. 2. (4 − 3) cm ÷ (4 − 1) s = 1/3 cm/s, aproximadamente 0,33 cm/s. 3. No: hay que considerar las escalas y unidades de ambos ejes y calcular las tasas.
-
-## Antes de continuar
-
-Podemos leer pares de valores, reconocer ejes y escalas, calcular diferencias y tasas medias y distinguir observaciones de modelos. En el próximo capítulo utilizaremos estas herramientas para interpretar voltajes que cambian con el tiempo.
-
-Nota editorial: todos los datos de esta unidad son didácticos y sintéticos. No representan mediciones DRS4.
+**Conecta (opcional).** [Laboratorio de Circuit Bending](https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html), actividades de ondas, para practicar la lectura de gráficos. 
