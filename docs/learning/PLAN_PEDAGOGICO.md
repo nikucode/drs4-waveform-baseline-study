@@ -6,6 +6,15 @@ Volumen I: del fenómeno físico al dato digital.
 ## Principios
 Sin conocimientos previos obligatorios, sin cuentas, sin equipamiento ni programación para el recorrido inicial. Lectura autónoma, ritmo libre, ejemplos resueltos, español claro e inclusivo. Cada unidad sigue pregunta, exploración, explicación, formalización, aplicación y límites. Tres niveles: Explora, Comprende, Investiga. El PDF y la teoría HTML deben compartir una fuente de contenido; la elección concreta del generador se verificará antes de implementar.
 
+## Autonomía mediante interconexión
+Cada unidad contiene las definiciones, operaciones y ejemplos indispensables para seguir sin consultar otras publicaciones. Los fundamentos ya desarrollados en otros cuadernos se resumen brevemente y se enlazan como ampliación opcional; ningún enlace externo es requisito de avance. No repetir demostraciones extensas salvo necesidad pedagógica.
+- Recordemos: definición suficiente para continuar.
+- Conecta: título del cuaderno, volumen, sección y enlace descriptivo; indicar que la lectura es opcional.
+- Experimenta nuevamente: actividad complementaria con objetivo explícito y enlace a una etapa concreta cuando exista.
+- Usar destinos publicados y comprobarlos antes de release. No inventar anclas PDF: si no hay destino estable, nombrar la sección y enlazar al documento completo.
+- En HTML, mantener la lectura en el mismo contexto, con navegación estándar y enlaces internos estables. No abrir pestañas nuevas forzosamente. En PDF y lectura offline, conservar el contenido esencial y las referencias textuales.
+- Mantener un índice temático local de referencias; no crear una plataforma independiente ni exigir cambios retroactivos en los otros cuadernos.
+
 ## Secuencia
 1. Observar y medir: fenómeno, magnitud, unidad, instrumento, registro, incertidumbre.
 2. Leer gráficos: ejes, escalas, pares de valores, tiempo y cambios.
@@ -29,4 +38,4 @@ Volumen III (posterior): lógica digital, FPGA, RTL y DAQ.
 - Conservar la estructura científica original y usar una rama educativa independiente.
 
 ## Estado
-Plan inicial aprobado conceptualmente en conversación. Material todavía no publicado; pruebas y revisión de fuentes técnicas pendientes.
+Plan inicial e interconexión aprobados conceptualmente en conversación. Material todavía no publicado; pruebas y revisión de fuentes técnicas pendientes.
