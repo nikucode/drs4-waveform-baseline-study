@@ -23,6 +23,9 @@ Una pregunta y un objetivo por unidad; 1–3 conceptos estrechamente relacionado
 - Explora: predice, manipula o compara, explica; soluciones disponibles sin penalización.
 - Investiga: demostraciones, código, fuentes y documentación técnica opcional.
 
+## Lenguaje de invitación
+Usar Comprende, Explora, Investiga y Conecta como orientación temática, no jerarquía obligatoria. Sustituir etiquetas «(opcional)» de títulos por invitaciones como «Propuesta:». En la bienvenida aclarar que todo el recorrido es libre y que se puede saltar, regresar o detenerse. Aplicar esta evolución a DRS4 y futuros cuadernos, sin revisión retroactiva de las ediciones publicadas.
+
 ## Interconexión
 Recordemos (definición suficiente); Conecta (cuaderno, volumen, sección y enlace descriptivo, opcional); Experimenta nuevamente (objetivo y actividad específica). No inventar anclas; verificar URLs antes de publicar. Mantener lectura offline autónoma. Evitar repetir fundamentos extensos o crear infraestructura separada. HTML con navegación semántica y enlaces estables; no forzar nuevas pestañas.
 
