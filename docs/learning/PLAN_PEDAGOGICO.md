@@ -1,7 +1,7 @@
 # nikucode / cuadernos de aprendizaje 03
 
 ## De la señal a la información
-Volumen I: del fenómeno físico al dato digital.
+Volumen I: Comprender las señales.
 
 ## Principios
 Sin conocimientos previos obligatorios, sin cuentas, sin equipamiento ni programación para el recorrido inicial. Lectura autónoma, ritmo libre, ejemplos resueltos, español claro e inclusivo. Cada unidad sigue pregunta, exploración, explicación, formalización, aplicación y límites. Tres niveles: Explora, Comprende, Investiga. El PDF y la teoría HTML deben compartir una fuente de contenido; la elección concreta del generador se verificará antes de implementar.
@@ -15,17 +15,26 @@ Cada unidad contiene las definiciones, operaciones y ejemplos indispensables par
 - En HTML, mantener la lectura en el mismo contexto, con navegación estándar y enlaces internos estables. No abrir pestañas nuevas forzosamente. En PDF y lectura offline, conservar el contenido esencial y las referencias textuales.
 - Mantener un índice temático local de referencias; no crear una plataforma independiente ni exigir cambios retroactivos en los otros cuadernos.
 
-## Secuencia
-1. Observar y medir: fenómeno, magnitud, unidad, instrumento, registro, incertidumbre.
-2. Leer gráficos: ejes, escalas, pares de valores, tiempo y cambios.
-3. Señales eléctricas: carga, voltaje, referencia, pulsos y transducción.
-4. Muestreo: instantes, frecuencia, intervalo, aliasing y límites de reconstrucción.
-5. Cuantización: niveles, bits, códigos y error; distinguir muestreo de conversión.
-6. DRS4: memoria analógica capacitiva, disparo, lectura, ADC externo y calibración.
-7. Del dato a la pregunta científica: introducción a línea base y procedencia, puente al volumen II.
+## Secuencia revisada
+Dos volúmenes esenciales y una profundización técnica opcional. Metas flexibles, no cuotas de páginas.
 
-Volumen II (posterior): estadística, línea base y reconstrucción.
-Volumen III (posterior): lógica digital, FPGA, RTL y DAQ.
+### I. Comprender las señales (10–14 páginas orientativas)
+1. Observar y medir.
+2. Leer gráficos.
+3. Descubrir las señales eléctricas.
+4. Interpretar formas de onda: pulsos, amplitud, período, frecuencia y ruido.
+5. Actividad integradora: interpretar una señal sintética.
+Objetivo: leer e interpretar una gráfica de voltaje en función del tiempo sin conocimientos previos.
+
+### II. De las señales a los datos (12–16 páginas orientativas)
+Muestreo, aliasing, cuantización, ADC, DRS4, línea base y reconstrucción elemental de pulsos.
+Objetivo: comprender cómo se obtiene información de una forma de onda digitalizada.
+
+### III. Del dato al circuito (opcional)
+Investigación reproducible, estimadores, lógica digital, FPGA, RTL y DAQ. Aprovechar documentación existente sin duplicarla.
+
+## Política editorial
+Aplicar GUIA_EDITORIAL.md a DRS4 y futuros cuadernos. No iniciar revisiones retroactivas de MiniNeutron ni Circuit Bending; conservar sus publicaciones. Separar recorrido esencial, actividad y profundización opcional. Mantener un laboratorio modular. No reducir tipografía para cumplir una meta de páginas.
 
 ## Criterios de aceptación
 - Introducir conceptos y unidades antes de aplicarlos; explicar variables y operaciones.
@@ -38,4 +47,4 @@ Volumen III (posterior): lógica digital, FPGA, RTL y DAQ.
 - Conservar la estructura científica original y usar una rama educativa independiente.
 
 ## Estado
-Plan inicial e interconexión aprobados conceptualmente en conversación. Material todavía no publicado; pruebas y revisión de fuentes técnicas pendientes.
+Alcance revisado: dos volúmenes esenciales y una profundización opcional, acordados en conversación. Material todavía no publicado; pruebas y revisión de fuentes técnicas pendientes.
