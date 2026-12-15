@@ -26,16 +26,16 @@ Dos acontecimientos imaginarios se registran en 0,120 s y 0,150 s. Un **instante
 
 **Ejemplo resuelto.** 0,150 − 0,120 = 0,030 s = 30 ms.
 
-**Desafío opcional.** ¿Cuánto tiempo pasa entre 0,020 s y 0,025 s? ¿Podemos conocer la intensidad de los acontecimientos solo con esos números?
+**Propuesta:** ¿Cuánto tiempo pasa entre 0,020 s y 0,025 s? ¿Podemos conocer la intensidad de los acontecimientos solo con esos números?
 
 **Solución.** 0,005 s = 5 ms. No conocemos la intensidad: solo tenemos información temporal.
 
-## Investiga (opcional): los límites de medir
+## Investiga: los límites de medir
 
 Un cronómetro que indica centésimas de segundo no necesariamente mide con exactitud de 0,01 s. La resolución describe qué cambios puede distinguir su indicación; el error compara un valor medido con una referencia; la incertidumbre caracteriza la dispersión de valores atribuibles a lo medido. Son conceptos diferentes.
 
 Los ejemplos de este capítulo son sintéticos, no mediciones reales. Conservar la procedencia de cada dato permite distinguir ambos casos.
 
-**Conecta (opcional).** [MiniNeutron, volumen I](https://nikucode.github.io/MiniNeutron/), capítulo «Observar, medir y comprender», profundiza en instrumentación.
+**Conecta:** [MiniNeutron, volumen I](https://nikucode.github.io/MiniNeutron/), capítulo «Observar, medir y comprender», profundiza en instrumentación.
 
 **Para investigar:** [SI, BIPM](https://www.bipm.org/en/publications/si-brochure) y [publicaciones JCGM](https://www.bipm.org/en/committees/jc/jcgm/publications). Contraste terminológico pendiente antes de publicar.
