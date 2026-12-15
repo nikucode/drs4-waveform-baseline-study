@@ -29,14 +29,14 @@ La **tasa media de cambio** es la diferencia entre valores dividida por el tiemp
 
 Esto no significa que la altura haya aumentado siempre al mismo ritmo.
 
-**Desafío opcional.** Si la altura baja de 6 a 3 cm entre 5 y 8 s, ¿cuál es su tasa media?
+**Propuesta:** Si la altura baja de 6 a 3 cm entre 5 y 8 s, ¿cuál es su tasa media?
 
 **Solución.** (3 − 6) cm ÷ (8 − 5) s = −1 cm/s. El signo negativo indica disminución.
 
-## Investiga (opcional): una escala diferente
+## Investiga: una escala diferente
 
 Mostrar la altura entre 2 y 6 cm en lugar de entre 0 y 10 cm hace que el cambio parezca más pronunciado, sin modificar los valores. Comparar pendientes visualmente sin conocer las escalas puede inducir a error.
 
 Una línea entre puntos es una guía visual, no una medición de lo que ocurrió entre ellos.
 
-**Conecta (opcional).** [Laboratorio de Circuit Bending](https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html), actividades de ondas, para practicar la lectura de gráficos. 
+**Conecta:** [Laboratorio de Circuit Bending](https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html), actividades de ondas, para practicar la lectura de gráficos. 
