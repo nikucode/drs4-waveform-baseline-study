@@ -23,12 +23,12 @@ Estos valores son sintéticos. El milivolt (mV) equivale a 0,001 V. La tabla rep
 
 **Ejemplo resuelto.** En la tabla, el máximo registrado es 80 mV = 0,080 V, en el instante 3 ms. El nivel inicial es 20 mV. El máximo supera ese nivel en 80 − 20 = 60 mV.
 
-**Desafío opcional.** ¿Cuál es el voltaje registrado a los 4 ms? ¿Es posible afirmar que el máximo real ocurrió exactamente a los 3 ms?
+**Propuesta:** ¿Cuál es el voltaje registrado a los 4 ms? ¿Es posible afirmar que el máximo real ocurrió exactamente a los 3 ms?
 
 **Solución.** 50 mV. No: el máximo registrado ocurre a los 3 ms, pero entre registros podría haber un valor superior.
 
-## Investiga (opcional): del fenómeno a la señal
+## Investiga: del fenómeno a la señal
 
 La **transducción** transforma información de una magnitud física en otra forma medible. La relación entre entrada y salida depende del sensor, su calibración y las condiciones de funcionamiento. Por eso un voltaje no equivale automáticamente a una presión, energía o intensidad física.
 
-**Conecta (opcional).** [Circuit Bending, volumen I](https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/main.pdf), capítulo «¿Qué está circulando?», amplía los fundamentos eléctricos. No requiere consultar ese documento para continuar.
+**Conecta:** [Circuit Bending, volumen I](https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/main.pdf), capítulo «¿Qué está circulando?», amplía los fundamentos eléctricos. No requiere consultar ese documento para continuar.
