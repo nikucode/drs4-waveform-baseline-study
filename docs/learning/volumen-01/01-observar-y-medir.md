@@ -32,7 +32,7 @@ Dos acontecimientos imaginarios se registran en 0,120 s y 0,150 s. Un **instante
 
 ## Investiga: los límites de medir
 
-Un cronómetro que indica centésimas de segundo no necesariamente mide con exactitud de 0,01 s. La resolución describe qué cambios puede distinguir su indicación; el error compara un valor medido con una referencia; la incertidumbre caracteriza la dispersión de valores atribuibles a lo medido. Son conceptos diferentes.
+Un cronómetro que indica centésimas de segundo no necesariamente mide con exactitud de 0,01 s. La resolución describe qué cambios puede distinguir su indicación; el error de medición es la diferencia entre el valor medido y un valor de referencia; la incertidumbre caracteriza la dispersión de valores que pueden atribuirse a lo medido. Son conceptos diferentes.
 
 Los ejemplos de este capítulo son sintéticos, no mediciones reales. Conservar la procedencia de cada dato permite distinguir ambos casos.
 
