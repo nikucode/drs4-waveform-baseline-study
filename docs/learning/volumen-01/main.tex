@@ -38,10 +38,16 @@
 \texttt{\detokenize{(^_^)/}}\quad aprender antes que memorizar\par
 Alex Díaz / diciembre de 2026\par
 
-Edición de revisión 0.3
+Edición de revisión 0.4
 \end{titlepage}
 \section*{holii :3}\addcontentsline{toc}{section}{Bienvenida}
-Este cuaderno no es una lista de tareas. Puedes recorrerlo en orden, detenerte, saltar entre sus páginas, experimentar o regresar cuando algo despierte tu curiosidad. Todas las actividades son invitaciones a aprender a tu ritmo.
+En un experimento de instrumentación científica, un detector puede transformar un fenómeno físico en un pequeño pulso eléctrico. Pero recibir ese pulso no basta: necesitamos saber cuándo ocurrió, cuánto cambió el voltaje y qué parte del registro corresponde al fenómeno que buscamos.
+
+DRS4 es un circuito integrado que permite almacenar temporalmente muestras de señales analógicas rápidas para su lectura posterior. Nuestro proyecto estudia cómo interpretar esos registros y, en particular, cómo estimar su línea base. Antes de estudiar el circuito, conviene entender el problema de medición que queremos resolver.
+
+Este volumen está pensado para quienes comienzan a estudiar señales e instrumentación, aunque todavía no conozcan DRS4. No exige conocimientos previos de electrónica avanzada. Las cinco unidades siguen una misma pregunta: ¿cómo transformamos observaciones eléctricas en información que podamos defender?
+
+Puedes recorrerlo en orden o volver a las ideas que necesites. Las propuestas son invitaciones, no requisitos.
 \begin{caja}{mint}{Cómo recorrerlo}
 \textbf{Comprende:} encuentra las ideas que dan sentido a cada unidad.\par
 \textbf{Explora:} prueba un ejemplo y descubre qué cambia.\par
@@ -64,7 +70,7 @@ Un \textbf{fenómeno} es un acontecimiento o proceso que podemos estudiar. Una \
 
 Medir consiste en obtener experimentalmente valores de una magnitud. Una \textbf{magnitud} es una propiedad que podemos expresar mediante un número y una referencia, como la duración o la longitud. Una \textbf{unidad} es una referencia acordada: el segundo (s), por ejemplo.
 
-Un instrumento, como un cronómetro, nos ayuda a medir. Un dato registrado necesita contexto: qué medimos, cómo y con qué unidad.
+Un instrumento, como un cronómetro, nos ayuda a medir. Un dato registrado necesita contexto: qué medimos, cómo y con qué unidad. En un registro de pulsos eléctricos también necesitamos una referencia temporal y una escala de voltaje: sin ellas, los números no nos dicen cuánto duró ni cuánto cambió una señal.
 \begin{caja}{sky}{Recordemos: unidades de tiempo}
 \begingroup\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}ll@{}}\toprule Unidad & Equivalencia en segundos\\\midrule Milisegundo (ms)&0,001 s\\ Microsegundo (µs)&0,000001 s\\ Nanosegundo (ns)&0,000000001 s\\\bottomrule\end{tabular}\endgroup\par\vspace{7pt}
 Al convertir de s a ms, de ms a µs o de µs a ns, multiplicamos el valor numérico por 1000. Por ejemplo, 0,002 s = 2 ms. La duración no cambia.
@@ -113,7 +119,7 @@ Esto no significa que la altura haya aumentado siempre al mismo ritmo.
 \bloque{Investiga: una escala diferente}
 Mostrar la altura entre 2 y 6 cm en lugar de entre 0 y 10 cm hace que el cambio parezca más pronunciado, sin modificar los valores. Comparar pendientes visualmente sin conocer las escalas puede inducir a error.
 
-Una línea entre puntos es una guía visual, no una medición de lo que ocurrió entre ellos.
+Una línea entre puntos es una guía visual, no una medición de lo que ocurrió entre ellos. La misma precaución será importante al interpretar los registros de DRS4: disponer de muchos puntos no implica haber observado todos los instantes.
 \begin{caja}{lav}{Conecta}
 \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html}{Laboratorio de Circuit Bending}, actividades de ondas, para practicar la lectura de gráficos.
 \end{caja}
@@ -128,7 +134,7 @@ Una \textbf{señal} representa información mediante una magnitud que puede vari
 \begin{center}\begin{tabular}{rrrrrrr}\toprule Tiempo (ms)&0&1&2&3&4&5\\Voltaje (mV)&20&20&50&80&50&20\\\bottomrule\end{tabular}\end{center}
 \grafico{ms}{105}{mV}{\foreach \y in {20,40,60,80,100}{\draw[ink!15](0,\y)--(5.4,\y);\node[left]at(0,\y){\small\y};}\draw[lineblue,dashed,thick](0,20)--(1,20)--(2,50)--(3,80)--(4,50)--(5,20);\foreach \x/\y in {0/20,1/20,2/50,3/80,4/50,5/20}{\fill[lineblue](\x,\y)circle(2.5pt);\node[below]at(\x,0){\small\x};}}
 \end{minipage}\par
-Los puntos corresponden a la tabla; las líneas discontinuas son guías visuales. Estos valores son sintéticos. El milivolt (mV) equivale a 0,001 V. La señal sube y vuelve a su nivel inicial; no identifica por sí sola qué fenómeno la produjo.
+Los puntos corresponden a la tabla; las líneas discontinuas son guías visuales. Estos valores son sintéticos. El milivolt (mV) equivale a 0,001 V. La señal sube y vuelve a su nivel inicial; no identifica por sí sola qué fenómeno la produjo. Esta es la clase de registro que queremos aprender a interpretar antes de estudiar cómo lo adquiere un sistema basado en DRS4.
 \bloque{Explora: leer una señal}
 \begin{caja}{mint}{Ejemplo resuelto}
 El máximo registrado es 80 mV = 0,080 V, en el instante 3 ms. El nivel inicial es 20 mV. El máximo supera ese nivel en 80 − 20 = 60 mV.
@@ -165,7 +171,7 @@ Una señal periódica repite su patrón a intervalos regulares. El \textbf{perí
 
 \textbf{Solución.} Más lento: 1 ÷ 0,004 = 250 Hz.
 \bloque{Investiga: ¿qué es el ruido?}
-Llamamos ruido a variaciones no deseadas para la medición que queremos realizar. No toda variación pequeña es ruido: podría contener información física. Para distinguir ambas cosas necesitamos conocer el fenómeno y el instrumento.
+Llamamos ruido a variaciones no deseadas para la medición que queremos realizar. No toda variación pequeña es ruido: podría contener información física. Para distinguir ambas cosas necesitamos conocer el fenómeno y el instrumento. Si el voltaje previo a un pulso fluctúa, elegir un único registro como referencia puede cambiar nuestra estimación de su amplitud. En la siguiente unidad veremos ese problema de manera concreta.
 \begin{caja}{lav}{Conecta}
 \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/main.pdf}{Circuit Bending, volumen I}, capítulo «Cuando la electricidad se vuelve sonido», ofrece otra manera de explorar señales periódicas.
 \end{caja}
@@ -186,10 +192,10 @@ El máximo registrado es 80 mV a los 4 ms. La amplitud estimada respecto de 20 m
 
 \textbf{Solución.} 80 − 25 = 55 mV. Los datos permanecen iguales; cambia nuestra estimación.
 \bloque{Investiga: qué sabemos y qué no}
-Conocemos los valores registrados y una estimación del nivel previo al pulso. No conocemos el máximo real entre registros, la incertidumbre completa ni el fenómeno que originó la señal. Una estimación no equivale a una verdad exacta.
+Conocemos los valores registrados y una estimación del nivel previo al pulso. No conocemos el máximo real entre registros, la incertidumbre completa ni el fenómeno que originó la señal. Una estimación no equivale a una verdad exacta. En un análisis reproducible debemos indicar qué registros usamos para estimar la referencia, qué operación aplicamos y en qué unidades expresamos el resultado. El proyecto DRS4 estudia precisamente la influencia de esas decisiones sobre la interpretación de pulsos.
 
 \Needspace{7\baselineskip}\textbf{Propuesta:} explica con tus palabras qué información proporciona el gráfico y qué información falta. Puedes regresar a cualquier sección.
 \begin{caja}{lav}{Nuevos caminos}
-En el Volumen II estudiaremos cómo elegir los instantes de observación, transformar voltajes en números y estimar la línea base. DRS4 es un circuito integrado que almacena temporalmente muestras analógicas de señales para su lectura posterior. Conoceremos DRS4 y sus límites sin confundir datos sintéticos con mediciones físicas.
+Ya sabemos leer un registro, distinguir un máximo observado de uno desconocido y estimar una amplitud respecto de una referencia. En el Volumen II estudiaremos cómo se obtienen esos registros mediante muestreo y conversión digital, y cómo comparar métodos de estimación de la línea base. DRS4 es un circuito integrado que almacena temporalmente muestras analógicas de señales para su lectura posterior. Conoceremos DRS4 y sus límites sin confundir datos sintéticos con mediciones físicas.
 \end{caja}
 \end{document}
