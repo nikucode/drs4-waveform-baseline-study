@@ -34,10 +34,11 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site/volumen-01
-          for f in index.html laboratorio.html main.pdf main.tex; do
+          for f in laboratorio.html main.pdf main.tex; do
             cp "docs/learning/volumen-01/$f" "_site/volumen-01/$f"
           done
-          printf '%s\n' '<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nikucode — DRS4</title><main><h1>De la señal a la información</h1><p>Cuaderno III · Volumen I</p><p><a href="volumen-01/">Comprender las señales</a></p></main></html>' > _site/index.html
+          cp docs/learning/index.html _site/index.html
+          cp docs/learning/volumen-01/index.html _site/volumen-01/index.html
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
