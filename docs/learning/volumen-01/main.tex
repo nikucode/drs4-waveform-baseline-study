@@ -1,0 +1,195 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,tikz,tcolorbox,booktabs,hyperref,fancyhdr,enumitem,needspace}
+\tcbuselibrary{skins,breakable}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{282532}
+\definecolor{lav}{HTML}{E8DEF5}
+\definecolor{sky}{HTML}{DCEAF8}
+\definecolor{mint}{HTML}{DAF0E3}
+\definecolor{sun}{HTML}{FBEAC7}
+\definecolor{lineblue}{HTML}{365B86}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.16}\raggedright\setlength{\emergencystretch}{2em}\raggedbottom
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=lineblue,pdftitle={De la señal a la información — Comprender las señales},pdfauthor={Alex Díaz / nikucode},pdflang={es-CL}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily nikucode / cuaderno III}\fancyhead[R]{\small\sffamily volumen I}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\newtcolorbox{caja}[2]{enhanced,breakable,colback=#1,colframe=#1!45!ink,coltitle=ink,colbacktitle=#1,fonttitle=\bfseries\sffamily,title={#2},arc=3mm,boxrule=.5pt,left=9pt,right=9pt,top=8pt,bottom=8pt,before skip=8pt,after skip=8pt,before upper={\setlength{\parskip}{5pt}}}
+\newcommand{\unidad}[1]{\Needspace{8\baselineskip}\section{#1}}
+\newcommand{\bloque}[1]{\subsection*{#1}}
+\newcommand{\grafico}[4]{\begin{center}\begin{tikzpicture}[x=1.25cm,y=.042cm]\draw[->] (0,0)--(6.6,0) node[right]{\scriptsize #1};\draw[->] (0,0)--(0,#2) node[above]{\scriptsize #3};#4\end{tikzpicture}\end{center}}
+\begin{document}
+\begin{titlepage}\vspace*{18mm}
+{\sffamily nikucode / cuadernos de aprendizaje 03\par}\vspace{18mm}
+\begin{caja}{lav}{instrumentación científica / DRS4}
+{\Huge\bfseries De la señal a la información\par}\bigskip
+{\Large Volumen I --- Comprender las señales\par}\medskip
+¿Cómo podemos descubrir lo que ocurrió a partir de una colección de números?
+\end{caja}
+\vspace{15mm}
+\begin{center}\begin{tikzpicture}[x=1.25cm,y=1cm]
+\draw[->] (0,0)--(8,0) node[right]{tiempo};\draw[->](0,0)--(0,3.4)node[above]{voltaje};
+\draw[dashed,ink!60] (0,.6)--(7.6,.6);
+\draw[lineblue,very thick] (0,.6)--(1.5,.6).. controls (2.7,.6) and (2.7,3) .. (3.8,3).. controls (4.9,3) and (5,.6).. (6.3,.6)--(7.6,.6);
+\foreach \x/\y in {0/.6,1.5/.6,3.8/3,6.3/.6,7.6/.6}{\fill[ink] (\x,\y) circle(2pt);}
+\end{tikzpicture}\end{center}
+\small Representación conceptual de un pulso que aumenta desde un nivel de referencia y vuelve a él.\vfill
+\texttt{\detokenize{(^_^)/}}\quad aprender antes que memorizar\par
+Alex Díaz / diciembre de 2026\par
+
+Edición de revisión 0.3
+\end{titlepage}
+\section*{holii :3}\addcontentsline{toc}{section}{Bienvenida}
+Este cuaderno no es una lista de tareas. Puedes recorrerlo en orden, detenerte, saltar entre sus páginas, experimentar o regresar cuando algo despierte tu curiosidad. Todas las actividades son invitaciones a aprender a tu ritmo.
+\begin{caja}{mint}{Cómo recorrerlo}
+\textbf{Comprende:} encuentra las ideas que dan sentido a cada unidad.\par
+\textbf{Explora:} prueba un ejemplo y descubre qué cambia.\par
+\textbf{Investiga:} abre nuevas preguntas.\par
+\textbf{Conecta:} encuentra otros caminos de aprendizaje.
+\end{caja}
+No necesitas equipos, programación ni leer los otros cuadernos. Los ejemplos numéricos son sintéticos: sirven para aprender y no representan mediciones experimentales de DRS4.
+\tableofcontents
+\section*{Referencias y caminos para continuar}\addcontentsline{toc}{section}{Referencias y caminos para continuar}
+\href{https://www.bipm.org/en/publications/si-brochure}{BIPM: Sistema Internacional de Unidades (SI)}.\par
+\href{https://www.bipm.org/en/committees/jc/jcgm/publications}{JCGM: publicaciones de metrología}. \href{https://jcgm.bipm.org/vim/en/2.1.html}{Medición (2.1)}, \href{https://jcgm.bipm.org/vim/en/2.16.html}{error (2.16)}, \href{https://jcgm.bipm.org/vim/en/2.26.html}{incertidumbre (2.26)} y \href{https://jcgm.bipm.org/vim/en/4.14.html}{resolución (4.14)}.\par
+\href{https://github.com/nikucode/drs4-waveform-baseline-study}{Repositorio DRS4: estudio y documentación técnica}.\par
+\texttt{\detokenize{(^_^)/}}\quad Aprender antes que memorizar. Explorar por curiosidad.
+
+\clearpage\unidad{Observar y medir}
+\bloque{Comprende: ¿cómo sabemos que algo ocurrió?}
+Imagina una gota que cae en un vaso. Podemos reconocer su caída por el movimiento del agua, por un sonido o por la descripción de otra persona.
+
+Un \textbf{fenómeno} es un acontecimiento o proceso que podemos estudiar. Una \textbf{observación} aporta información sobre él; un \textbf{registro} permite conservarla.
+
+Medir consiste en obtener experimentalmente valores de una magnitud. Una \textbf{magnitud} es una propiedad que podemos expresar mediante un número y una referencia, como la duración o la longitud. Una \textbf{unidad} es una referencia acordada: el segundo (s), por ejemplo.
+
+Un instrumento, como un cronómetro, nos ayuda a medir. Un dato registrado necesita contexto: qué medimos, cómo y con qué unidad.
+\begin{caja}{sky}{Recordemos: unidades de tiempo}
+\begingroup\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}ll@{}}\toprule Unidad & Equivalencia en segundos\\\midrule Milisegundo (ms)&0,001 s\\ Microsegundo (µs)&0,000001 s\\ Nanosegundo (ns)&0,000000001 s\\\bottomrule\end{tabular}\endgroup\par\vspace{7pt}
+Al convertir de s a ms, de ms a µs o de µs a ns, multiplicamos el valor numérico por 1000. Por ejemplo, 0,002 s = 2 ms. La duración no cambia.
+\end{caja}
+\bloque{Explora: ¿cuánto tiempo pasó?}
+Dos acontecimientos imaginarios se registran en 0,120 s y 0,150 s. Un \textbf{instante} indica cuándo sucede algo respecto de un origen; un \textbf{intervalo} es el tiempo entre dos instantes.
+\begin{caja}{mint}{Ejemplo resuelto}
+\(0{,}150-0{,}120=0{,}030\,\mathrm{s}=30\,\mathrm{ms}\).
+\end{caja}
+
+\Needspace{7\baselineskip}\textbf{Propuesta:} ¿Cuánto tiempo pasa entre 0,020 s y 0,025 s? ¿Podemos conocer la intensidad de los acontecimientos solo con esos números?
+
+\textbf{Solución.} 0,005 s = 5 ms. No conocemos la intensidad: solo tenemos información temporal.
+\Needspace{11\baselineskip}\bloque{Investiga: los límites de medir}
+Un cronómetro que indica centésimas de segundo no necesariamente mide con exactitud de 0,01 s. La resolución es el menor cambio de la magnitud medida que produce un cambio perceptible en la indicación; el error de medición es la diferencia entre el valor medido y un valor de referencia; la incertidumbre caracteriza la dispersión de valores atribuibles a lo medido, según la información disponible. Son conceptos diferentes.
+
+Los ejemplos son sintéticos, no mediciones reales. Conservar la procedencia de cada dato permite distinguir ambos casos.
+\begin{caja}{lav}{Conecta}
+\href{https://nikucode.github.io/MiniNeutron/}{MiniNeutron, volumen I}, capítulo «Observar, medir y comprender», profundiza en instrumentación.
+\end{caja}
+\unidad{Aprender a leer gráficos}
+\bloque{Comprende: ¿qué nos cuentan los números?}
+Imagina que registramos la altura del agua al llenar un vaso. Los siguientes datos son inventados.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\begin{tabular}{rrrrrrr}\toprule Tiempo (s)&0&1&2&3&4&5\\ Altura (cm)&2&3&4&4&4&6\\\bottomrule\end{tabular}\end{center}
+\begin{center}\begin{tikzpicture}[x=1.65cm,y=.5cm]
+\foreach \y in {0,2,4,6,8}{\draw[ink!15](0,\y)--(5.4,\y);\node[left]at(0,\y){\small\y};}\draw[->](0,0)--(5.65,0)node[right]{\small s};\draw[->](0,0)--(0,8.4)node[above]{\small cm};\draw[lineblue,dashed,thick](0,2)--(1,3)--(2,4)--(3,4)--(4,4)--(5,6);\foreach \x/\y in {0/2,1/3,2/4,3/4,4/4,5/6}{\fill[lineblue](\x,\y)circle(2.5pt);\node[below]at(\x,0){\small\x};}\end{tikzpicture}\end{center}
+\end{minipage}\par\nopagebreak
+{\small Altura en función del tiempo. Los puntos corresponden a la tabla; las líneas discontinuas son guías visuales.}\par
+Un gráfico representa relaciones entre magnitudes. Aquí el eje horizontal representa el tiempo y el vertical la altura. La \textbf{escala} relaciona las distancias dibujadas con los valores numéricos.
+
+Cada observación se puede expresar como un par ordenado: (2, 4) significa una altura de 4 cm en el instante 2 s.
+
+Primero identifica ejes, unidades y escalas. Luego localiza los puntos y describe qué cambia. Los registros entre 2 y 4 s tienen igual altura; no sabemos si hubo cambios no observados entre ellos.
+\bloque{Explora: ¿con qué rapidez cambió?}
+La \textbf{tasa media de cambio} es la diferencia entre valores dividida por el tiempo transcurrido.
+\begin{caja}{mint}{Ejemplo resuelto}
+Entre 0 y 2 s la altura aumenta de 2 a 4 cm: \[\frac{(4-2)\,\mathrm{cm}}{(2-0)\,\mathrm{s}}=1\,\mathrm{cm/s}.\]
+
+Esto no significa que la altura haya aumentado siempre al mismo ritmo.
+\end{caja}
+
+\Needspace{7\baselineskip}\textbf{Propuesta:} Si la altura baja de 6 a 3 cm entre 5 y 8 s, ¿cuál es su tasa media?
+
+\textbf{Solución.} (3 − 6) cm ÷ (8 − 5) s = −1 cm/s. El signo negativo indica disminución.
+\bloque{Investiga: una escala diferente}
+Mostrar la altura entre 2 y 6 cm en lugar de entre 0 y 10 cm hace que el cambio parezca más pronunciado, sin modificar los valores. Comparar pendientes visualmente sin conocer las escalas puede inducir a error.
+
+Una línea entre puntos es una guía visual, no una medición de lo que ocurrió entre ellos.
+\begin{caja}{lav}{Conecta}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html}{Laboratorio de Circuit Bending}, actividades de ondas, para practicar la lectura de gráficos.
+\end{caja}
+\unidad{Descubrir las señales eléctricas}
+\bloque{Comprende: ¿cómo puede la electricidad contar una historia?}
+Un micrófono transforma variaciones de presión del aire en una señal eléctrica, directamente o mediante circuitos asociados. Un sensor permite obtener información sobre una magnitud física.
+\begin{center}\begin{tikzpicture}[node distance=1cm]\node[draw,rounded corners,fill=sky,align=center,minimum width=3.2cm](a){Variación de\\presión};\node[draw,rounded corners,fill=mint,align=center,minimum width=3cm,right of=a,xshift=3cm](b){Micrófono};\node[draw,rounded corners,fill=lav,align=center,minimum width=3cm,right of=b,xshift=3cm](c){Señal\\eléctrica};\draw[->,thick](a)--(b);\draw[->,thick](b)--(c);\end{tikzpicture}\end{center}
+El \textbf{voltaje} es una diferencia de potencial eléctrico: expresa una diferencia de energía potencial eléctrica por unidad de carga. Se mide en volts (V). La carga eléctrica es una propiedad de la materia. El voltaje se mide entre dos puntos; uno puede elegirse como referencia.
+
+Una \textbf{señal} representa información mediante una magnitud que puede variar. Aquí estudiaremos el voltaje en función del tiempo.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\begin{tabular}{rrrrrrr}\toprule Tiempo (ms)&0&1&2&3&4&5\\Voltaje (mV)&20&20&50&80&50&20\\\bottomrule\end{tabular}\end{center}
+\grafico{ms}{105}{mV}{\foreach \y in {20,40,60,80,100}{\draw[ink!15](0,\y)--(5.4,\y);\node[left]at(0,\y){\small\y};}\draw[lineblue,dashed,thick](0,20)--(1,20)--(2,50)--(3,80)--(4,50)--(5,20);\foreach \x/\y in {0/20,1/20,2/50,3/80,4/50,5/20}{\fill[lineblue](\x,\y)circle(2.5pt);\node[below]at(\x,0){\small\x};}}
+\end{minipage}\par
+Los puntos corresponden a la tabla; las líneas discontinuas son guías visuales. Estos valores son sintéticos. El milivolt (mV) equivale a 0,001 V. La señal sube y vuelve a su nivel inicial; no identifica por sí sola qué fenómeno la produjo.
+\bloque{Explora: leer una señal}
+\begin{caja}{mint}{Ejemplo resuelto}
+El máximo registrado es 80 mV = 0,080 V, en el instante 3 ms. El nivel inicial es 20 mV. El máximo supera ese nivel en 80 − 20 = 60 mV.
+\end{caja}
+
+\Needspace{7\baselineskip}\textbf{Propuesta:} ¿Cuál es el voltaje registrado a los 4 ms? ¿Es posible afirmar que el máximo real ocurrió exactamente a los 3 ms?
+
+\textbf{Solución.} 50 mV. No: el máximo registrado ocurre a los 3 ms, pero entre registros podría haber un valor superior.
+\bloque{Investiga: del fenómeno a la señal}
+La \textbf{transducción} transforma información de una magnitud física en otra forma medible. La relación entre entrada y salida depende del sensor, su calibración y las condiciones de funcionamiento. Por eso un voltaje no equivale automáticamente a una presión, energía o intensidad física.
+\begin{caja}{lav}{Conecta}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/main.pdf}{Circuit Bending, volumen I}, capítulo «¿Qué está circulando?», amplía los fundamentos eléctricos.
+\end{caja}
+\unidad{Interpretar formas de onda}
+\bloque{Comprende: ¿qué forma tiene una señal?}
+Una \textbf{forma de onda} describe cómo cambia una señal en el tiempo. Puede ser constante, repetitiva o presentar un cambio localizado, como un pulso.
+\begin{center}\begin{tikzpicture}[x=.8cm,y=.85cm]
+\foreach \a/\b in {0/Constante,5/Periódica,10/Pulso}{\draw[->](\a,0)--(\a+4.1,0);\draw[->](\a,0)--(\a,1.9);\node[below]at(\a+2,0){\small\b};}
+\draw[lineblue,thick](0,.8)--(4,.8);\draw[lineblue,thick,domain=5:9,samples=80]plot(\x,{.85+.65*sin((\x-5)*360)});\draw[lineblue,thick](10,.3)--(10.7,.3)..controls(11.3,.3)and(11.3,1.65)..(12,1.65)..controls(12.7,1.65)and(12.7,.3)..(13.3,.3)--(14,.3);
+\end{tikzpicture}\end{center}
+Los tres esquemas muestran, de izquierda a derecha, voltaje constante, repetición de un patrón y una elevación temporal. En todos, el tiempo avanza hacia la derecha.
+
+Un \textbf{pulso} es una variación temporal localizada respecto de un nivel de referencia. Para un pulso positivo, su amplitud es la diferencia entre el máximo y ese nivel; si solo tenemos registros discretos, obtenemos una estimación. En nuestro ejemplo anterior, 80 − 20 = 60 mV es la amplitud estimada.
+\bloque{Una señal que se repite}
+Una señal periódica repite su patrón a intervalos regulares. El \textbf{período} (T) es la duración de una repetición completa (ciclo). La \textbf{frecuencia} (f) indica cuántos ciclos ocurren por segundo; su unidad es el hertz (Hz).
+\begin{center}\begin{tikzpicture}[x=1.7cm,y=1cm]\draw[->](0,0)--(5.7,0)node[right]{\small tiempo};\draw[->](0,0)--(0,2)node[above]{\small voltaje};\draw[lineblue,thick,domain=0:5.4,samples=100]plot(\x,{1+.65*sin(\x*180)});\draw[dashed](.5,1.65)--(.5,2.15);\draw[dashed](2.5,1.65)--(2.5,2.15);\draw[<->](.5,2.1)--(2.5,2.1)node[midway,above]{T};\end{tikzpicture}\end{center}
+{\small El período se mide entre dos puntos equivalentes de ciclos consecutivos; aquí, dos máximos.}\par
+\begin{caja}{mint}{Ejemplo resuelto}
+\(f=1/T\), con T en segundos. Si un ciclo dura 0,002 s (2 ms), \(f=1/0{,}002=500\,\mathrm{Hz}\). Un pulso aislado no tiene necesariamente un período.
+\end{caja}
+\bloque{Explora: cambios sobre la señal}
+
+\Needspace{7\baselineskip}\textbf{Propuesta:} una señal periódica pasa de un período de 2 ms a uno de 4 ms. ¿Se repite más rápido o más lento?
+
+\textbf{Solución.} Más lento: 1 ÷ 0,004 = 250 Hz.
+\bloque{Investiga: ¿qué es el ruido?}
+Llamamos ruido a variaciones no deseadas para la medición que queremos realizar. No toda variación pequeña es ruido: podría contener información física. Para distinguir ambas cosas necesitamos conocer el fenómeno y el instrumento.
+\begin{caja}{lav}{Conecta}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/main.pdf}{Circuit Bending, volumen I}, capítulo «Cuando la electricidad se vuelve sonido», ofrece otra manera de explorar señales periódicas.
+\end{caja}
+\unidad{Nuestro primer análisis}
+\bloque{Comprende: una pequeña investigación}
+Imagina un instrumento que registra un pulso positivo. Estos datos son sintéticos: no proceden de un DRS4 ni de una medición real.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\begin{tabular}{rrrrrrrr}\toprule Tiempo (ms)&0&1&2&3&4&5&6\\Voltaje (mV)&19&20&21&50&80&50&20\\\bottomrule\end{tabular}\end{center}
+\grafico{ms}{105}{mV}{\foreach \y in {20,40,60,80,100}{\draw[ink!15](0,\y)--(6.2,\y);\node[left]at(0,\y){\small\y};}\draw[dash pattern=on 7pt off 3pt on 1pt off 3pt,ink](0,20)--(6.3,20);\node[below]at(4.7,20){\scriptsize referencia};\draw[lineblue,dashed,thick](0,19)--(1,20)--(2,21)--(3,50)--(4,80)--(5,50)--(6,20);\foreach \x/\y in {0/19,1/20,2/21,3/50,4/80,5/50,6/20}{\fill[lineblue](\x,\y)circle(2.5pt);\node[below]at(\x,0){\small\x};}\draw[dotted](4,80)--(6.15,80);\draw[<->,thick](6.15,20)--(6.15,80)node[midway,right]{\small60 mV};}
+\end{minipage}\par
+Los puntos son los registros; la línea horizontal discontinua marca 20 mV y la flecha representa una diferencia de 60 mV. Antes del pulso observamos tres valores cercanos a 20 mV. Podemos usar 20 mV como primera estimación de la \textbf{línea base}, el nivel de referencia previo al pulso. Aquí coincide con el promedio de 19, 20 y 21 mV: sumamos los tres valores y dividimos por tres.
+\bloque{Explora: interpreta los registros}
+\begin{caja}{mint}{Ejemplo resuelto}
+El máximo registrado es 80 mV a los 4 ms. La amplitud estimada respecto de 20 mV es 80 − 20 = 60 mV.
+\end{caja}
+
+\Needspace{7\baselineskip}\textbf{Propuesta:} si estimáramos la referencia como 25 mV, ¿qué amplitud obtendríamos? ¿Cambiarían los datos originales?
+
+\textbf{Solución.} 80 − 25 = 55 mV. Los datos permanecen iguales; cambia nuestra estimación.
+\bloque{Investiga: qué sabemos y qué no}
+Conocemos los valores registrados y una estimación del nivel previo al pulso. No conocemos el máximo real entre registros, la incertidumbre completa ni el fenómeno que originó la señal. Una estimación no equivale a una verdad exacta.
+
+\Needspace{7\baselineskip}\textbf{Propuesta:} explica con tus palabras qué información proporciona el gráfico y qué información falta. Puedes regresar a cualquier sección.
+\begin{caja}{lav}{Nuevos caminos}
+En el Volumen II estudiaremos cómo elegir los instantes de observación, transformar voltajes en números y estimar la línea base. DRS4 es un circuito integrado que almacena temporalmente muestras analógicas de señales para su lectura posterior. Conoceremos DRS4 y sus límites sin confundir datos sintéticos con mediciones físicas.
+\end{caja}
+\end{document}
