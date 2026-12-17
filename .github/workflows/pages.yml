@@ -1,0 +1,54 @@
+name: Deploy educational materials
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/learning/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and compile
+        working-directory: docs/learning/volumen-01
+        run: |
+          python3 test_learning.py -v
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-luatex texlive-latex-extra texlive-lang-spanish texlive-fonts-recommended fonts-lmodern lmodern qpdf
+          lualatex -interaction=nonstopmode -halt-on-error main.tex
+          lualatex -interaction=nonstopmode -halt-on-error main.tex
+          qpdf --check main.pdf
+      - name: Assemble site
+        run: |
+          mkdir -p _site/volumen-01
+          for f in index.html laboratorio.html main.pdf main.tex; do
+            cp "docs/learning/volumen-01/$f" "_site/volumen-01/$f"
+          done
+          printf '%s\n' '<!doctype html><html lang="es-CL"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nikucode — DRS4</title><main><h1>De la señal a la información</h1><p>Cuaderno III · Volumen I</p><p><a href="volumen-01/">Comprender las señales</a></p></main></html>' > _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
