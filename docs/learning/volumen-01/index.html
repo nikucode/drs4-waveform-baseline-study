@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprender las señales — nikucode</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf9fc;color:#282532;font:1.08rem/1.65 system-ui,sans-serif}header,main,footer{max-width:48rem;margin:auto;padding:1.2rem}h1,h2,h3,h4{line-height:1.3}h1{font-size:clamp(1.8rem,5vw,2.7rem)}h2{border-bottom:2px solid #b4a2cf;padding-bottom:.5rem}a{color:#493470;text-decoration:underline;text-underline-offset:.15em}a:focus-visible{outline:3px solid #493470;outline-offset:4px}.intro{background:#e8def5;padding:1rem;border-radius:.8rem}article{margin:2.5rem 0}p{max-width:68ch}table{border-collapse:collapse;width:100%;margin:1rem 0 1.25rem}th,td{padding:.5rem;text-align:left;border-bottom:1px solid #a69caf;overflow-wrap:anywhere}th{background:#dceaf8}.skip{position:absolute;left:-9999px}.skip:focus{position:static}.lab{background:#daf0e3;padding:1rem;border-radius:.6rem}nav li{margin:.5rem 0} @media print{body{background:white}article{break-before:page}}
+</style></head><body><a class="skip" href="#contenido">Ir al contenido</a><header><p>nikucode / cuaderno III / volumen I</p><h1>De la señal a la información</h1><p>Comprender las señales</p><div class="intro"><p>Este cuaderno no es una lista de tareas. Puedes recorrerlo en orden, detenerte, saltar entre sus páginas o regresar cuando algo despierte tu curiosidad. Todas las actividades son invitaciones a aprender a tu ritmo.</p><p>No necesitas conocimientos previos, cuentas ni equipamiento.</p><p><a href="main.pdf">Descargar cuaderno PDF</a> · <a href="laboratorio.html">Explorar el laboratorio de señales</a> · <a href="main.tex">Consultar fuente LaTeX</a></p></div><nav aria-label="Índice de lectura"><h2>Recorre el cuaderno</h2><ol><li><a href="#01-observar-y-medir">Observar y medir</a></li><li><a href="#02-leer-graficos">Aprender a leer gráficos</a></li><li><a href="#03-senales-electricas">Descubrir las señales eléctricas</a></li><li><a href="#04-formas-de-onda">Interpretar formas de onda</a></li><li><a href="#05-primer-analisis">Nuestro primer análisis</a></li></ol></nav></header><main id="contenido"><article id="01-observar-y-medir"><h2>01. Observar y medir</h2><h3>Comprende: ¿cómo sabemos que algo ocurrió?</h3>
+<p>Imagina una gota que cae en un vaso. Podemos reconocer su caída por el movimiento del agua, por un sonido o por la descripción de otra persona.</p>
+<p>Un <strong>fenómeno</strong> es un acontecimiento o proceso que podemos estudiar. Una <strong>observación</strong> aporta información sobre él; un <strong>registro</strong> permite conservarla.</p>
+<p>Medir consiste en obtener experimentalmente valores de una magnitud. Una <strong>magnitud</strong> es una propiedad que podemos expresar mediante un número y una referencia, como la duración o la longitud. Una <strong>unidad</strong> es una referencia acordada: el segundo (s), por ejemplo.</p>
+<p>Un instrumento, como un cronómetro, nos ayuda a medir. Un dato registrado necesita contexto: qué medimos, cómo y con qué unidad.</p>
+<h4>Recordemos: unidades de tiempo</h4>
+<table><thead><tr><th scope="col">Unidad</th><th scope="col">Equivalencia en segundos</th></tr></thead><tbody><tr><td>Milisegundo (ms)</td><td>0,001 s</td></tr><tr><td>Microsegundo (µs)</td><td>0,000001 s</td></tr><tr><td>Nanosegundo (ns)</td><td>0,000000001 s</td></tr></tbody></table>
+<p>Al convertir de s a ms, de ms a µs o de µs a ns, multiplicamos el valor numérico por 1000. Por ejemplo, 0,002 s = 2 ms. La duración no cambia.</p>
+<h3>Explora: ¿cuánto tiempo pasó?</h3>
+<p>Dos acontecimientos imaginarios se registran en 0,120 s y 0,150 s. Un <strong>instante</strong> indica cuándo sucede algo respecto de un origen; un <strong>intervalo</strong> es el tiempo entre dos instantes.</p>
+<p><strong>Ejemplo resuelto.</strong> 0,150 − 0,120 = 0,030 s = 30 ms.</p>
+<p><strong>Propuesta:</strong> ¿Cuánto tiempo pasa entre 0,020 s y 0,025 s? ¿Podemos conocer la intensidad de los acontecimientos solo con esos números?</p>
+<p><strong>Solución.</strong> 0,005 s = 5 ms. No conocemos la intensidad: solo tenemos información temporal.</p>
+<h3>Investiga: los límites de medir</h3>
+<p>Un cronómetro que indica centésimas de segundo no necesariamente mide con exactitud de 0,01 s. La resolución es el menor cambio de la magnitud medida que produce un cambio perceptible en la indicación; el error de medición es la diferencia entre el valor medido y un valor de referencia; la incertidumbre caracteriza la dispersión de valores que pueden atribuirse a lo medido. Son conceptos diferentes.</p>
+<p>Los ejemplos de este capítulo son sintéticos, no mediciones reales. Conservar la procedencia de cada dato permite distinguir ambos casos.</p>
+<p><strong>Conecta:</strong> <a href="https://nikucode.github.io/MiniNeutron/">MiniNeutron, volumen I</a>, capítulo «Observar, medir y comprender», profundiza en instrumentación.</p>
+<p><strong>Para investigar:</strong> <a href="https://www.bipm.org/en/publications/si-brochure">SI, BIPM</a> y <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">publicaciones JCGM</a>. Consulta también las definiciones de <a href="https://jcgm.bipm.org/vim/en/2.1.html">medición</a>, <a href="https://jcgm.bipm.org/vim/en/2.16.html">error</a>, <a href="https://jcgm.bipm.org/vim/en/2.26.html">incertidumbre</a> y <a href="https://jcgm.bipm.org/vim/en/4.14.html">resolución</a>.</p><p><a href="#contenido">Regresar al comienzo de la lectura</a></p></article>
+<article id="02-leer-graficos"><h2>02. Aprender a leer gráficos</h2><h3>Comprende: ¿qué nos cuentan los números?</h3>
+<p>Imagina que registramos la altura del agua al llenar un vaso. Los siguientes datos son inventados.</p>
+<table><thead><tr><th scope="col">Tiempo (s)</th><th scope="col">Altura (cm)</th></tr></thead><tbody><tr><td>0</td><td>2</td></tr><tr><td>1</td><td>3</td></tr><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>4</td></tr><tr><td>4</td><td>4</td></tr><tr><td>5</td><td>6</td></tr></tbody></table>
+<p>Un gráfico representa relaciones entre magnitudes. En este caso, el eje horizontal representa el tiempo y el vertical la altura. La <strong>escala</strong> relaciona las distancias dibujadas con los valores numéricos.</p>
+<p>Cada observación se puede expresar como un par ordenado: (2, 4) significa una altura de 4 cm en el instante 2 s.</p>
+<p>Primero identifica ejes, unidades y escalas. Luego localiza los puntos y describe qué cambia. Los registros entre 2 y 4 s tienen igual altura; no sabemos si hubo cambios no observados entre ellos.</p>
+<h3>Explora: ¿con qué rapidez cambió?</h3>
+<p>La <strong>tasa media de cambio</strong> es la diferencia entre valores dividida por el tiempo transcurrido.</p>
+<p><strong>Ejemplo resuelto.</strong> Entre 0 y 2 s, la altura aumenta de 2 a 4 cm:</p>
+<p>(4 − 2) cm ÷ (2 − 0) s = 1 cm/s.</p>
+<p>Esto no significa que la altura haya aumentado siempre al mismo ritmo.</p>
+<p><strong>Propuesta:</strong> Si la altura baja de 6 a 3 cm entre 5 y 8 s, ¿cuál es su tasa media?</p>
+<p><strong>Solución.</strong> (3 − 6) cm ÷ (8 − 5) s = −1 cm/s. El signo negativo indica disminución.</p>
+<h3>Investiga: una escala diferente</h3>
+<p>Mostrar la altura entre 2 y 6 cm en lugar de entre 0 y 10 cm hace que el cambio parezca más pronunciado, sin modificar los valores. Comparar pendientes visualmente sin conocer las escalas puede inducir a error.</p>
+<p>Una línea entre puntos es una guía visual, no una medición de lo que ocurrió entre ellos.</p>
+<p><strong>Conecta:</strong> <a href="https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html">Laboratorio de Circuit Bending</a>, actividades de ondas, para practicar la lectura de gráficos. </p><p class="lab">Propuesta: <a href="laboratorio.html#graficos">experimentar con escalas y tasas de cambio</a>.</p><p><a href="#contenido">Regresar al comienzo de la lectura</a></p></article>
+<article id="03-senales-electricas"><h2>03. Descubrir las señales eléctricas</h2><h3>Comprende: ¿cómo puede la electricidad contar una historia?</h3>
+<p>Un micrófono transforma variaciones de presión del aire en una señal eléctrica, directamente o mediante circuitos asociados. Un sensor permite obtener información sobre una magnitud física.</p>
+<p>El <strong>voltaje</strong> es una diferencia de potencial eléctrico: expresa una diferencia de energía potencial eléctrica por unidad de carga. Se mide en volts (V). La carga eléctrica es una propiedad de la materia. El voltaje se mide entre dos puntos; uno puede elegirse como referencia.</p>
+<p>Una <strong>señal</strong> representa información mediante una magnitud que puede variar. Aquí estudiaremos el voltaje en función del tiempo.</p>
+<table><thead><tr><th scope="col">Tiempo (ms)</th><th scope="col">Voltaje (mV)</th></tr></thead><tbody><tr><td>0</td><td>20</td></tr><tr><td>1</td><td>20</td></tr><tr><td>2</td><td>50</td></tr><tr><td>3</td><td>80</td></tr><tr><td>4</td><td>50</td></tr><tr><td>5</td><td>20</td></tr></tbody></table>
+<p>Estos valores son sintéticos. El milivolt (mV) equivale a 0,001 V. La tabla representa una señal que sube y vuelve a su nivel inicial. No identifica por sí sola qué fenómeno la produjo.</p>
+<h3>Explora: leer una señal</h3>
+<p><strong>Ejemplo resuelto.</strong> En la tabla, el máximo registrado es 80 mV = 0,080 V, en el instante 3 ms. El nivel inicial es 20 mV. El máximo supera ese nivel en 80 − 20 = 60 mV.</p>
+<p><strong>Propuesta:</strong> ¿Cuál es el voltaje registrado a los 4 ms? ¿Es posible afirmar que el máximo real ocurrió exactamente a los 3 ms?</p>
+<p><strong>Solución.</strong> 50 mV. No: el máximo registrado ocurre a los 3 ms, pero entre registros podría haber un valor superior.</p>
+<h3>Investiga: del fenómeno a la señal</h3>
+<p>La <strong>transducción</strong> transforma información de una magnitud física en otra forma medible. La relación entre entrada y salida depende del sensor, su calibración y las condiciones de funcionamiento. Por eso un voltaje no equivale automáticamente a una presión, energía o intensidad física.</p>
+<p><strong>Conecta:</strong> <a href="https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/main.pdf">Circuit Bending, volumen I</a>, capítulo «¿Qué está circulando?», amplía los fundamentos eléctricos. No requiere consultar ese documento para continuar.</p><p class="lab">Propuesta: <a href="laboratorio.html#senal">explorar los registros de voltaje</a>.</p><p><a href="#contenido">Regresar al comienzo de la lectura</a></p></article>
+<article id="04-formas-de-onda"><h2>04. Interpretar formas de onda</h2><h3>Comprende: ¿qué forma tiene una señal?</h3>
+<p>Una <strong>forma de onda</strong> describe cómo cambia una señal en el tiempo. Puede ser constante, repetitiva o presentar un cambio localizado, como un pulso.</p>
+<p>Un <strong>pulso</strong> es una variación temporal localizada respecto de un nivel de referencia. Para un pulso positivo, su amplitud es la diferencia entre el máximo y ese nivel; si solo tenemos registros discretos, obtenemos una estimación. En nuestro ejemplo anterior, el máximo registrado es 80 mV y la referencia es 20 mV: la amplitud estimada es 60 mV.</p>
+<h4>Una señal que se repite</h4>
+<p>Una señal periódica repite su patrón a intervalos regulares. El <strong>período</strong> (T) es la duración de una repetición completa (ciclo). La <strong>frecuencia</strong> (f) indica cuántos ciclos ocurren por segundo; su unidad es el hertz (Hz).</p>
+<p>f = 1/T, con T expresado en segundos.</p>
+<p><strong>Ejemplo resuelto.</strong> Si un ciclo dura 0,002 s (2 ms), la frecuencia es 1 ÷ 0,002 = 500 Hz. Un pulso aislado no tiene necesariamente un período.</p>
+<h3>Explora: cambios sobre la señal</h3>
+<p><strong>Propuesta:</strong> una señal periódica pasa de un período de 2 ms a uno de 4 ms. ¿Se repite más rápido o más lento?</p>
+<p><strong>Solución.</strong> Más lento: 1 ÷ 0,004 = 250 Hz.</p>
+<h3>Investiga: ¿qué es el ruido?</h3>
+<p>Llamamos ruido a variaciones no deseadas para la medición que queremos realizar. No toda variación pequeña es ruido: podría contener información física. Para distinguir ambas cosas necesitamos conocer el fenómeno y el instrumento.</p>
+<p><strong>Conecta:</strong> <a href="https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/main.pdf">Circuit Bending, volumen I</a>, capítulo «Cuando la electricidad se vuelve sonido», ofrece otra manera de explorar señales periódicas.</p><p><a href="#contenido">Regresar al comienzo de la lectura</a></p></article>
+<article id="05-primer-analisis"><h2>05. Nuestro primer análisis</h2><h3>Comprende: una pequeña investigación</h3>
+<p>Imagina un instrumento que registra un pulso positivo. Estos datos son sintéticos: no proceden de un DRS4 ni de una medición real.</p>
+<table><thead><tr><th scope="col">Tiempo (ms)</th><th scope="col">Voltaje (mV)</th></tr></thead><tbody><tr><td>0</td><td>19</td></tr><tr><td>1</td><td>20</td></tr><tr><td>2</td><td>21</td></tr><tr><td>3</td><td>50</td></tr><tr><td>4</td><td>80</td></tr><tr><td>5</td><td>50</td></tr><tr><td>6</td><td>20</td></tr></tbody></table>
+<p>Antes del pulso observamos tres valores cercanos a 20 mV. Podemos usar 20 mV como primera estimación de la <strong>línea base</strong>, el nivel de referencia previo al pulso. Aquí coincide con el promedio de 19, 20 y 21 mV: sumamos los tres valores y dividimos por tres.</p>
+<h3>Explora: interpreta los registros</h3>
+<p><strong>Ejemplo resuelto.</strong> El máximo registrado es 80 mV a los 4 ms. La amplitud estimada respecto de 20 mV es 80 − 20 = 60 mV.</p>
+<p><strong>Propuesta:</strong> si estimáramos la referencia como 25 mV, ¿qué amplitud obtendríamos? ¿Cambiarían los datos originales?</p>
+<p><strong>Solución.</strong> 80 − 25 = 55 mV. Los datos permanecen iguales; cambia nuestra estimación.</p>
+<h3>Investiga: qué sabemos y qué no</h3>
+<p>Conocemos los valores registrados y una estimación del nivel previo al pulso. No conocemos el máximo real entre registros, la incertidumbre completa ni el fenómeno que originó la señal. Una estimación no equivale a una verdad exacta.</p>
+<p><strong>Propuesta:</strong> explica con tus palabras qué información proporciona el gráfico y qué información falta. Puedes regresar a cualquier sección.</p>
+<h3>Nuevos caminos</h3>
+<p>En el Volumen II estudiaremos cómo elegir los instantes de observación, transformar voltajes en números y estimar la línea base. DRS4 es un circuito integrado que almacena temporalmente muestras analógicas de señales para su lectura posterior. Conoceremos DRS4 y sus límites sin confundir datos sintéticos con mediciones físicas.</p>
+<p>Aprender antes que memorizar. Explorar por curiosidad.</p><p class="lab">Propuesta: <a href="laboratorio.html#pulso">modificar la referencia estimada de un pulso</a>.</p><p><a href="#contenido">Regresar al comienzo de la lectura</a></p></article></main><footer><p>Aprender antes que memorizar. Explorar por curiosidad.</p><p>Edición web en revisión. Las tablas y ejemplos son sintéticos.</p></footer></body></html>
