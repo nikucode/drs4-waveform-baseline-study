@@ -30,14 +30,19 @@ class Document(HTMLParser):
 
 class LearningTests(unittest.TestCase):
     def test_local_navigation(self):
-        docs = {name: Document(name) for name in ("index.html", "laboratorio.html")}
+        docs = {name: Document(name) for name in ("../index.html", "index.html", "laboratorio.html")}
         for name, doc in docs.items():
             self.assertFalse(doc.duplicates)
             for link in doc.links:
                 if link.startswith("https://"):
                     continue
                 path, _, anchor = link.partition("#")
-                target = path or name
+                import posixpath
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(name), path)) if path else name
+                if target == "..":
+                    target = "../index.html"
+                if target.startswith("../volumen-01/"):
+                    target = target.removeprefix("../volumen-01/")
                 if target == "main.pdf":
                     continue  # Checked after PDF compilation.
                 self.assertTrue((ROOT / target).is_file(), link)
@@ -51,9 +56,12 @@ class LearningTests(unittest.TestCase):
         for label in d.labels:
             self.assertIn(label, d.ids)
     def test_five_units(self):
-        d = Document("index.html")
-        for prefix in ("01-", "02-", "03-", "04-", "05-"):
-            self.assertEqual(sum(i.startswith(prefix) for i in d.ids), 1)
+        d = Document("../index.html")
+        self.assertIn("volumen-01/main.pdf", d.links)
+        self.assertIn("volumen-01/laboratorio.html", d.links)
+        self.assertNotIn("volumen-01/index.html", d.links)
+        tex = (ROOT / "main.tex").read_text(encoding="utf-8")
+        self.assertEqual(tex.count(r"\unidad{"), 5)
     def test_lab_javascript(self):
         html = (ROOT / "laboratorio.html").read_text(encoding="utf-8")
         js = html.split("<script>", 1)[1].split("</script>", 1)[0]
