@@ -1,5 +1,6 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage{fontspec}
+\usepackage{microtype}
 \usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
 \usepackage[margin=22mm]{geometry}
 \usepackage{amsmath,tikz,tcolorbox,booktabs,hyperref,fancyhdr,enumitem,needspace}
@@ -12,7 +13,7 @@
 \definecolor{mint}{HTML}{DAF0E3}
 \definecolor{sun}{HTML}{FBEAC7}
 \definecolor{lineblue}{HTML}{365B86}
-\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.16}\raggedright\setlength{\emergencystretch}{2em}\raggedbottom
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.16}\setlength{\emergencystretch}{2em}\raggedbottom
 \hypersetup{colorlinks=true,linkcolor=ink,urlcolor=lineblue,pdftitle={De la señal a la información — Comprender las señales},pdfauthor={Alex Díaz / nikucode},pdflang={es-CL}}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily nikucode / cuaderno III}\fancyhead[R]{\small\sffamily volumen I}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
 \newtcolorbox{caja}[2]{enhanced,breakable,colback=#1,colframe=#1!45!ink,coltitle=ink,colbacktitle=#1,fonttitle=\bfseries\sffamily,title={#2},arc=3mm,boxrule=.5pt,left=9pt,right=9pt,top=8pt,bottom=8pt,before skip=8pt,after skip=8pt,before upper={\setlength{\parskip}{5pt}}}
@@ -38,7 +39,7 @@
 \texttt{\detokenize{(^_^)/}}\quad aprender antes que memorizar\par
 Alex Díaz / diciembre de 2026\par
 
-Edición de revisión 0.4
+Edición de revisión 0.5
 \end{titlepage}
 \section*{holii :3}\addcontentsline{toc}{section}{Bienvenida}
 En un experimento de instrumentación científica, un detector puede transformar un fenómeno físico en un pequeño pulso eléctrico. Pero recibir ese pulso no basta: necesitamos saber cuándo ocurrió, cuánto cambió el voltaje y qué parte del registro corresponde al fenómeno que buscamos.
