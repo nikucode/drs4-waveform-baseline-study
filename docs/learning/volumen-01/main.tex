@@ -39,7 +39,7 @@
 \texttt{\detokenize{(^_^)/}}\quad aprender antes que memorizar\par
 Alex Díaz / diciembre de 2026\par
 
-Edición de revisión 0.5
+Edición de revisión 0.6
 \end{titlepage}
 \section*{holii :3}\addcontentsline{toc}{section}{Bienvenida}
 En un experimento de instrumentación científica, un detector puede transformar un fenómeno físico en un pequeño pulso eléctrico. Pero recibir ese pulso no basta: necesitamos saber cuándo ocurrió, cuánto cambió el voltaje y qué parte del registro corresponde al fenómeno que buscamos.
@@ -55,7 +55,7 @@ Puedes recorrerlo en orden o volver a las ideas que necesites. Las propuestas so
 \textbf{Investiga:} abre nuevas preguntas.\par
 \textbf{Conecta:} encuentra otros caminos de aprendizaje.
 \end{caja}
-No necesitas equipos, programación ni leer los otros cuadernos. Los ejemplos numéricos son sintéticos: sirven para aprender y no representan mediciones experimentales de DRS4.
+No necesitas equipos, programación ni leer los otros cuadernos. Puedes explorar el \href{https://nikucode.github.io/drs4-waveform-baseline-study/volumen-01/laboratorio.html}{laboratorio interactivo} o realizar los cálculos a mano. Los ejemplos numéricos son sintéticos: sirven para aprender y no representan mediciones experimentales de DRS4.
 \tableofcontents
 \section*{Referencias y caminos para continuar}\addcontentsline{toc}{section}{Referencias y caminos para continuar}
 \href{https://www.bipm.org/en/publications/si-brochure}{BIPM: Sistema Internacional de Unidades (SI)}.\par
@@ -120,6 +120,8 @@ Esto no significa que la altura haya aumentado siempre al mismo ritmo.
 \bloque{Investiga: una escala diferente}
 Mostrar la altura entre 2 y 6 cm en lugar de entre 0 y 10 cm hace que el cambio parezca más pronunciado, sin modificar los valores. Comparar pendientes visualmente sin conocer las escalas puede inducir a error.
 
+\textbf{Propuesta:} \href{https://nikucode.github.io/drs4-waveform-baseline-study/volumen-01/laboratorio.html\#graficos}{explora las escalas y tasas de cambio en el laboratorio}.
+
 Una línea entre puntos es una guía visual, no una medición de lo que ocurrió entre ellos. La misma precaución será importante al interpretar los registros de DRS4: disponer de muchos puntos no implica haber observado todos los instantes.
 \begin{caja}{lav}{Conecta}
 \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html}{Laboratorio de Circuit Bending}, actividades de ondas, para practicar la lectura de gráficos.
@@ -144,6 +146,8 @@ El máximo registrado es 80 mV = 0,080 V, en el instante 3 ms. El nivel inicial 
 \Needspace{7\baselineskip}\textbf{Propuesta:} ¿Cuál es el voltaje registrado a los 4 ms? ¿Es posible afirmar que el máximo real ocurrió exactamente a los 3 ms?
 
 \textbf{Solución.} 50 mV. No: el máximo registrado ocurre a los 3 ms, pero entre registros podría haber un valor superior.
+
+\textbf{Propuesta:} \href{https://nikucode.github.io/drs4-waveform-baseline-study/volumen-01/laboratorio.html\#senal}{explora los registros de voltaje}.
 \bloque{Investiga: del fenómeno a la señal}
 La \textbf{transducción} transforma información de una magnitud física en otra forma medible. La relación entre entrada y salida depende del sensor, su calibración y las condiciones de funcionamiento. Por eso un voltaje no equivale automáticamente a una presión, energía o intensidad física.
 \begin{caja}{lav}{Conecta}
@@ -192,6 +196,12 @@ El máximo registrado es 80 mV a los 4 ms. La amplitud estimada respecto de 20 m
 \Needspace{7\baselineskip}\textbf{Propuesta:} si estimáramos la referencia como 25 mV, ¿qué amplitud obtendríamos? ¿Cambiarían los datos originales?
 
 \textbf{Solución.} 80 − 25 = 55 mV. Los datos permanecen iguales; cambia nuestra estimación.
+
+\textbf{Propuesta:} \href{https://nikucode.github.io/drs4-waveform-baseline-study/volumen-01/laboratorio.html\#pulso}{cambia la referencia en el laboratorio}.
+
+\begin{caja}{sky}{Una escala más rápida}
+Imagina los mismos siete voltajes sintéticos registrados ahora cada nanosegundo, en vez de cada milisegundo. El máximo observado estaría a 4 ns y la amplitud estimada seguiría siendo 60 mV. Cambiar la escala temporal modifica la rapidez del fenómeno representado, no los voltajes. Este ejemplo hipotético no reproduce una adquisición real ni especifica la configuración del DRS4.
+\end{caja}
 \bloque{Investiga: qué sabemos y qué no}
 Conocemos los valores registrados y una estimación del nivel previo al pulso. No conocemos el máximo real entre registros, la incertidumbre completa ni el fenómeno que originó la señal. Una estimación no equivale a una verdad exacta. En un análisis reproducible debemos indicar qué registros usamos para estimar la referencia, qué operación aplicamos y en qué unidades expresamos el resultado. El proyecto DRS4 estudia precisamente la influencia de esas decisiones sobre la interpretación de pulsos.
 
