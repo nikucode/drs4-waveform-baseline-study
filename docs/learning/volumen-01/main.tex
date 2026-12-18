@@ -39,7 +39,7 @@
 \texttt{\detokenize{(^_^)/}}\quad aprender antes que memorizar\par
 Alex Díaz / diciembre de 2026\par
 
-Edición de revisión 0.6
+Edición de revisión 0.7
 \end{titlepage}
 \section*{holii :3}\addcontentsline{toc}{section}{Bienvenida}
 En un experimento de instrumentación científica, un detector puede transformar un fenómeno físico en un pequeño pulso eléctrico. Pero recibir ese pulso no basta: necesitamos saber cuándo ocurrió, cuánto cambió el voltaje y qué parte del registro corresponde al fenómeno que buscamos.
@@ -56,13 +56,7 @@ Puedes recorrerlo en orden o volver a las ideas que necesites. Las propuestas so
 \textbf{Conecta:} encuentra otros caminos de aprendizaje.
 \end{caja}
 No necesitas equipos, programación ni leer los otros cuadernos. Puedes explorar el \href{https://nikucode.github.io/drs4-waveform-baseline-study/volumen-01/laboratorio.html}{laboratorio interactivo} o realizar los cálculos a mano. Los ejemplos numéricos son sintéticos: sirven para aprender y no representan mediciones experimentales de DRS4.
-\tableofcontents
-\section*{Referencias y caminos para continuar}\addcontentsline{toc}{section}{Referencias y caminos para continuar}
-\href{https://www.bipm.org/en/publications/si-brochure}{BIPM: Sistema Internacional de Unidades (SI)}.\par
-\href{https://www.bipm.org/en/committees/jc/jcgm/publications}{JCGM: publicaciones de metrología}. \href{https://jcgm.bipm.org/vim/en/2.1.html}{Medición (2.1)}, \href{https://jcgm.bipm.org/vim/en/2.16.html}{error (2.16)}, \href{https://jcgm.bipm.org/vim/en/2.26.html}{incertidumbre (2.26)} y \href{https://jcgm.bipm.org/vim/en/4.14.html}{resolución (4.14)}.\par
-\href{https://github.com/nikucode/drs4-waveform-baseline-study}{Repositorio DRS4: estudio y documentación técnica}.\par
-\texttt{\detokenize{(^_^)/}}\quad Aprender antes que memorizar. Explorar por curiosidad.
-
+{\small\linespread{1.0}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage\unidad{Observar y medir}
 \bloque{Comprende: ¿cómo sabemos que algo ocurrió?}
 Imagina una gota que cae en un vaso. Podemos reconocer su caída por el movimiento del agua, por un sonido o por la descripción de otra persona.
@@ -170,9 +164,9 @@ Una señal periódica repite su patrón a intervalos regulares. El \textbf{perí
 \begin{caja}{mint}{Ejemplo resuelto}
 \(f=1/T\), con T en segundos. Si un ciclo dura 0,002 s (2 ms), \(f=1/0{,}002=500\,\mathrm{Hz}\). Un pulso aislado no tiene necesariamente un período.
 \end{caja}
-\bloque{Explora: cambios sobre la señal}
+\Needspace{10\baselineskip}\bloque{Explora: cambios sobre la señal}
 
-\Needspace{7\baselineskip}\textbf{Propuesta:} una señal periódica pasa de un período de 2 ms a uno de 4 ms. ¿Se repite más rápido o más lento?
+\textbf{Propuesta:} una señal periódica pasa de un período de 2 ms a uno de 4 ms. ¿Se repite más rápido o más lento?
 
 \textbf{Solución.} Más lento: 1 ÷ 0,004 = 250 Hz.
 \bloque{Investiga: ¿qué es el ruido?}
@@ -209,4 +203,10 @@ Conocemos los valores registrados y una estimación del nivel previo al pulso. N
 \begin{caja}{lav}{Nuevos caminos}
 Ya sabemos leer un registro, distinguir un máximo observado de uno desconocido y estimar una amplitud respecto de una referencia. En el Volumen II estudiaremos cómo se obtienen esos registros mediante muestreo y conversión digital, y cómo comparar métodos de estimación de la línea base. DRS4 es un circuito integrado que almacena temporalmente muestras analógicas de señales para su lectura posterior. Conoceremos DRS4 y sus límites sin confundir datos sintéticos con mediciones físicas.
 \end{caja}
+\Needspace{8\baselineskip}
+\section*{Referencias y caminos para continuar}\addcontentsline{toc}{section}{Referencias y caminos para continuar}
+\href{https://www.bipm.org/en/publications/si-brochure}{BIPM: Sistema Internacional de Unidades (SI)}.\par
+\href{https://www.bipm.org/en/committees/jc/jcgm/publications}{JCGM: publicaciones de metrología}. \href{https://jcgm.bipm.org/vim/en/2.1.html}{Medición (2.1)}, \href{https://jcgm.bipm.org/vim/en/2.16.html}{error (2.16)}, \href{https://jcgm.bipm.org/vim/en/2.26.html}{incertidumbre (2.26)} y \href{https://jcgm.bipm.org/vim/en/4.14.html}{resolución (4.14)}.\par
+\href{https://github.com/nikucode/drs4-waveform-baseline-study}{Repositorio DRS4: estudio y documentación técnica}.\par
+\texttt{\detokenize{(^_^)/}}\quad Aprender antes que memorizar. Explorar por curiosidad.
 \end{document}
